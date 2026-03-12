@@ -1,0 +1,55 @@
+[gd_scene load_steps=3 format=3 uid="uid://hr7x2p8f0ov3"]
+
+[ext_resource type="Script" uid="uid://cfybi004a1pqt" path="res://test/audio_manager/sound_button.gd" id="1_wgxiv"]
+[ext_resource type="Script" uid="uid://epit5bbnj37x" path="res://test/audio_manager/fade_button.gd" id="2_pd60o"]
+
+[node name="AudioManagerTest" type="Node2D"]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+offset_left = 13.0
+offset_top = 42.0
+offset_right = 107.0
+offset_bottom = 108.0
+
+[node name="SoundButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+focus_neighbor_top = NodePath("../SoundButton2")
+focus_neighbor_bottom = NodePath("../SoundButton2")
+text = "Play Sound"
+script = ExtResource("1_wgxiv")
+
+[node name="SoundButton2" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+focus_neighbor_top = NodePath("../SoundButton")
+focus_neighbor_bottom = NodePath("../SoundButton")
+text = "Play Sound"
+script = ExtResource("1_wgxiv")
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="."]
+offset_left = 124.0
+offset_top = 43.0
+offset_right = 218.0
+offset_bottom = 109.0
+
+[node name="FadeInButton" type="Button" parent="VBoxContainer2"]
+layout_mode = 2
+focus_neighbor_top = NodePath("../FadeOutButton")
+focus_neighbor_bottom = NodePath("../FadeOutButton")
+text = "Fade In"
+script = ExtResource("2_pd60o")
+fade = null
+
+[node name="FadeOutButton" type="Button" parent="VBoxContainer2"]
+layout_mode = 2
+focus_neighbor_top = NodePath("../FadeInButton")
+focus_neighbor_bottom = NodePath("../FadeInButton")
+text = "Fade out"
+script = ExtResource("2_pd60o")
+fade = -64
+
+[connection signal="mouse_entered" from="VBoxContainer/SoundButton" to="VBoxContainer/SoundButton" method="_hovered"]
+[connection signal="mouse_entered" from="VBoxContainer/SoundButton2" to="VBoxContainer/SoundButton2" method="_hovered"]
+[connection signal="focus_entered" from="VBoxContainer2/FadeInButton" to="VBoxContainer2/FadeInButton" method="_focused"]
+[connection signal="mouse_entered" from="VBoxContainer2/FadeInButton" to="VBoxContainer2/FadeInButton" method="_hovered"]
+[connection signal="focus_entered" from="VBoxContainer2/FadeOutButton" to="VBoxContainer2/FadeOutButton" method="_focused"]
+[connection signal="mouse_entered" from="VBoxContainer2/FadeOutButton" to="VBoxContainer2/FadeOutButton" method="_hovered"]
